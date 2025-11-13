@@ -1,0 +1,74 @@
+<ion-content [fullscreen]="true" class="login-content">
+<ion-toast
+  [isOpen]="!!errorMsg()"
+  [message]="errorMsg()"
+  color="danger"
+  duration="2500"
+  (didDismiss)="errorMsg.set(null)"
+></ion-toast>
+
+  <div class="top-section">
+    <img src="https://www.aguaquito.gob.ec/wp-content/uploads/2023/05/logo.png" alt="Login image" class="login-image" />
+  </div>
+
+  <div class="bottom-section">
+
+    <form [formGroup]="form" (ngSubmit)="onLogin()">
+      <ion-list lines="none">
+
+        <ion-item>
+          <ion-input
+            formControlName="email"
+            label="Correo electrónico"
+            labelPlacement="floating"
+            type="email"
+            placeholder="ejemplo@correo.com"
+            clearInput
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            formControlName="password"
+            label="Contraseña"
+            labelPlacement="floating"
+            type="password"
+            placeholder="********"
+            clearInput
+          ></ion-input>
+        </ion-item>
+
+      </ion-list>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="form.invalid || loading()"
+        class="ion-margin-top"
+      >
+        <ion-spinner *ngIf="loading()" name="crescent"></ion-spinner>
+        <span *ngIf="!loading()">Iniciar sesión</span>
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        color="medium"
+        (click)="onRegister()"
+      >
+        Crear cuenta nueva
+      </ion-button>
+    </form>
+
+    <!-- Mensajes -->
+    <ion-text color="danger" *ngIf="errorMsg()">
+      <p class="ion-text-center">{{ errorMsg() }}</p>
+    </ion-text>
+
+    <ion-text color="success" *ngIf="infoMsg()">
+      <p class="ion-text-center">{{ infoMsg() }}</p>
+    </ion-text>
+
+  </div>
+
+</ion-content>
