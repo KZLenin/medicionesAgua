@@ -1,0 +1,7 @@
+{
+  "name": "medicionesAgua",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
